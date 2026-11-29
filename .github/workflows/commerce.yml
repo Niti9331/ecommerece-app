@@ -1,1 +1,23 @@
+#Goal: is to say hello and tell the title/ Name of the repository
+#We start with naming our workflow
+name: Hello
 
+#when the workflow run
+on:
+#or workflow_dispatch (continuous delivery-whenever we click on the button)
+  push:
+     branches: [main]
+
+#what the worklow does
+jobs:
+
+#name of our workflows
+  greet:
+
+  #where the job runs (OS)
+    runs-on: ubuntu-latest
+
+    #sequence of the steps the jobs does
+    steps:
+      - name: Say Hello
+        run: echo "Hello all"
