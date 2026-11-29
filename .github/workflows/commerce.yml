@@ -7,14 +7,11 @@ on:
 #or workflow_dispatch (continuous delivery-whenever we click on the button)
   push:
      branches: [main]
-
 #what the worklow does
 jobs:
-
 #name of our workflows
   greet:
-
-  #where the job runs (OS)
+#where the job runs (OS)
     runs-on: ubuntu-latest
 
     #sequence of the steps the jobs does
@@ -22,9 +19,9 @@ jobs:
       - name: Say Hello
         run: echo "Hello all"
 
-    repo-name:
-      needs: greet
-      runs-on: ubuntu-latest
-      steps:
+  repo-name:
+    needs: greet
+    runs-on: ubuntu-latest
+    steps:
          - name: 
            run: echo "The repo name is ${(github.event.repository.name)}"
